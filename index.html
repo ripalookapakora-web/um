@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>London Bakers & Sweets | Royal Indulgence</title>
+    
+    <!-- Official Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- TailWind CSS & Lucide Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            base: '#060907',
+                            emerald: '#0F2C1D',
+                            emeraldLight: '#184730',
+                            gold: '#D4AF37',
+                            goldLight: '#F3E5AB',
+                            glassBorder: 'rgba(212, 175, 55, 0.25)',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Cinzel', 'serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Refractive Liquid Glass Aesthetics */
+        body {
+            background-color: #060907;
+            color: #F3E5AB;
+            overflow-x: hidden;
+        }
+
+        .liquid-glass {
+            background: linear-gradient(135deg, rgba(15, 44, 29, 0.45) 0%, rgba(6, 9, 7, 0.65) 100%);
+            backdrop-filter: blur(28px) saturate(190%);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15), 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .liquid-glass-gold {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(15, 44, 29, 0.3) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.12);
+        }
+
+        .gold-glow {
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #060907; }
+        ::-webkit-scrollbar-thumb { background: #0F2C1D; border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 4px; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-gold selection:text-black">
+
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 left-0 right-0 z-40 px-6 py-4">
+        <div class="max-w-7xl mx-auto liquid-glass rounded-full px-6 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full liquid-glass-gold flex items-center justify-center font-heading text-brand-gold font-bold text-xl border border-brand-gold">
+                    L
+                </div>
+                <span class="font-heading font-bold text-lg tracking-widest text-brand-gold hidden sm:inline">LONDON <span class="text-white font-light text-sm block tracking-normal">BAKERS & SWEETS</span></span>
+            </div>
+
+            <div class="flex items-center space-x-6">
+                <a href="#menu" class="hover:text-brand-gold transition-colors text-sm font-medium">Menu</a>
+                <a href="#outlets" class="hover:text-brand-gold transition-colors text-sm font-medium">Outlets</a>
+                
+                <!-- Cart Button -->
+                <button onclick="toggleCart()" class="relative liquid-glass-gold px-5 py-2 rounded-full flex items-center space-x-2 text-brand-gold hover:scale-105 transition-transform">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    <span class="font-semibold text-sm">Cart</span>
+                    <span id="cart-badge-count" class="bg-brand-gold text-black text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center ml-1">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative z-10 min-h-screen flex items-center justify-center px-6 pt-28 pb-12">
+        <div class="max-w-5xl mx-auto text-center space-y-8">
+            <div class="inline-flex items-center space-x-2 liquid-glass-gold px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-widest text-brand-gold">
+                <i data-lucide="crown" class="w-4 h-4"></i>
+                <span>Twin Cities' Purest Indulgence</span>
+            </div>
+
+            <h1 class="font-heading text-5xl md:text-7xl lg:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-brand-goldLight to-brand-gold leading-tight gold-glow">
+                ROYAL TASTE.<br/>
+                <span class="font-serif italic font-normal text-white">Crafted to Perfection.</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-gray-300 text-base md:text-lg font-light">
+                Freshly made mithai, artisan baked loaves, and piping hot savory bites across PWD, I-10, Ghauri Town, and I-8 Markaz.
+            </p>
+
+            <div class="pt-4">
+                <a href="#menu" class="px-8 py-4 rounded-full bg-gradient-to-r from-brand-gold to-yellow-600 text-black font-bold tracking-wide hover:brightness-110 transition-all shadow-lg shadow-brand-gold/20 inline-flex items-center space-x-2">
+                    <span>Explore Menu</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Catalog Section -->
+    <section id="menu" class="relative z-10 max-w-7xl mx-auto px-6 py-20">
+        <div class="text-center space-y-3 mb-12">
+            <h2 class="font-heading text-3xl md:text-5xl font-bold text-brand-gold">OUR VERIFIED MENU</h2>
+            <p class="text-gray-400 font-serif italic">Select items to populate your Liquid Glass Cart</p>
+        </div>
+
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </section>
+
+    <!-- Outlets Showcase -->
+    <section id="outlets" class="relative z-10 max-w-7xl mx-auto px-6 py-20">
+        <div class="text-center space-y-3 mb-12">
+            <h2 class="font-heading text-3xl md:text-4xl font-bold text-white">OUR OUTLETS</h2>
+            <p class="text-gray-400">Founder & Owner: <strong class="text-brand-gold">Rana Abdul Shakoor</strong></p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="liquid-glass p-6 rounded-2xl space-y-4">
+                <h3 class="font-heading text-xl font-bold text-brand-gold">PWD Main Outlet</h3>
+                <p class="text-sm text-gray-300">Sector D, Main PWD Road, PWD Housing Society, Islamabad</p>
+                <a href="https://www.google.com/maps/place/london+bakers+pwd+islamabad" target="_blank" class="text-xs text-brand-gold flex items-center gap-1 hover:underline"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Google Maps</a>
+            </div>
+
+            <div class="liquid-glass p-6 rounded-2xl space-y-4">
+                <h3 class="font-heading text-xl font-bold text-brand-gold">I-10 Markaz Branch</h3>
+                <p class="text-sm text-gray-300">I-10 Markaz, Islamabad</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=London+Bakers+Sweets+I-10+Markaz+Islamabad" target="_blank" class="text-xs text-brand-gold flex items-center gap-1 hover:underline"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Google Maps</a>
+            </div>
+
+            <div class="liquid-glass p-6 rounded-2xl space-y-4">
+                <h3 class="font-heading text-xl font-bold text-brand-gold">Ghauri Town Branch</h3>
+                <p class="text-sm text-gray-300">Ghori Town Road, Phase 4-A, Ghauri Town, Islamabad</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=London+Bakers+Sweets+Ghauri+Town+Islamabad" target="_blank" class="text-xs text-brand-gold flex items-center gap-1 hover:underline"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Google Maps</a>
+            </div>
+
+            <div class="liquid-glass p-6 rounded-2xl space-y-4">
+                <h3 class="font-heading text-xl font-bold text-brand-gold">I-8 Markaz Branch</h3>
+                <p class="text-sm text-gray-300">I-8 Markaz, Islamabad</p>
+                <span class="text-xs text-brand-goldLight">Newly Opened Outlet</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Liquid Glass Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 z-50 w-full max-w-md liquid-glass border-l border-brand-glassBorder translate-x-full transition-transform duration-500 p-6 flex flex-col justify-between">
+        <div>
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="shopping-bag" class="text-brand-gold"></i>
+                    <h3 class="font-heading font-bold text-xl text-white">Indulgence Cart</h3>
+                </div>
+                <button onclick="toggleCart()" class="text-gray-400 hover:text-white">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <div id="cart-items-container" class="py-6 space-y-4 overflow-y-auto max-h-[50vh]"></div>
+        </div>
+
+        <!-- CONDITIONAL CHECKOUT SECTION -->
+        <div id="cart-checkout-section" class="border-t border-white/10 pt-4 space-y-4">
+            <!-- Appears ONLY when items exist -->
+            <div id="checkout-active-controls" class="hidden space-y-3">
+                <div class="flex justify-between text-lg font-bold">
+                    <span class="text-gray-300">Grand Total:</span>
+                    <span id="cart-grand-total" class="text-brand-gold">Rs. 0</span>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-gray-400 mb-1">Select Outlet</label>
+                    <select id="branch-select" class="w-full bg-black/60 border border-brand-gold/40 text-white rounded-lg p-2.5 text-sm focus:outline-none focus:border-brand-gold">
+                        <option value="PWD Main Outlet">PWD Main Outlet</option>
+                        <option value="I-10 Markaz Branch">I-10 Markaz Branch</option>
+                        <option value="Ghauri Town Branch">Ghauri Town Branch</option>
+                        <option value="I-8 Markaz Branch">I-8 Markaz Branch</option>
+                    </select>
+                </div>
+
+                <div class="liquid-glass-gold p-3 rounded-lg text-xs text-brand-goldLight space-y-1">
+                    <p class="font-bold flex items-center gap-1"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Direct Kitchen Rate</p>
+                    <p>Order direct via WhatsApp to avoid third-party commissions!</p>
+                </div>
+
+                <!-- Dynamic Buttons -->
+                <button onclick="checkoutWhatsApp()" id="whatsapp-btn" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-all flex items-center justify-center space-x-2">
+                    <i data-lucide="message-square" class="w-4 h-4"></i>
+                    <span id="whatsapp-btn-text">Order via WhatsApp — Total: Rs. 0</span>
+                </button>
+
+                <button onclick="checkoutFoodpanda()" id="foodpanda-btn" class="w-full py-3 rounded-xl bg-pink-700 hover:bg-pink-600 text-white font-bold text-sm transition-all flex items-center justify-center space-x-2">
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    <span id="foodpanda-btn-text">Order via Foodpanda — Total: Rs. 0</span>
+                </button>
+            </div>
+
+            <!-- Shown when empty -->
+            <div id="checkout-empty-state" class="text-center py-6 text-gray-400 space-y-2">
+                <i data-lucide="shopping-basket" class="w-10 h-10 mx-auto text-gray-600"></i>
+                <p class="text-sm">Your indulgence cart is currently empty.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Attribution -->
+    <footer class="relative z-10 border-t border-white/10 py-8 text-center text-xs text-gray-400">
+        <p>© 2026 London Bakers & Sweets. All rights reserved.</p>
+        <p class="mt-2">
+            <a href="https://instagram.com/mbraf" target="_blank" rel="noopener" class="text-brand-gold hover:underline inline-flex items-center gap-1 font-medium">
+                <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                <span>Crafted with precision by @mbraf</span>
+            </a>
+        </p>
+    </footer>
+
+    <!-- App Logic -->
+    <script>
+        const menuItems = [
+            { id: 1, name: "Warm Gulab Jamun", price: 1620, unit: "kg", image: "https://images.deliveryhero.io/image/foodpanda/recipes/gulab-jamun-1.jpg", desc: "Soft khoya dumplings soaked in warm rose water syrup." },
+            { id: 2, name: "Special Mixed Sweet", price: 2100, unit: "kg", image: "https://images.deliveryhero.io/image/foodpanda/recipes/mixed-sweets-1.jpg", desc: "Premium assortment including pistachio rolls & barfi." },
+            { id: 3, name: "Kaju Barfi", price: 2250, unit: "kg", image: "https://images.deliveryhero.io/image/foodpanda/recipes/kaju-katli-1.jpg", desc: "Fine cashewnut confection sliced into classic diamond shapes." },
+            { id: 4, name: "Motichoor Laddu", price: 1620, unit: "kg", image: "https://images.deliveryhero.io/image/foodpanda/recipes/laddu-1.jpg", desc: "Tiny gram flour pearls bound with saffron syrup." },
+            { id: 5, name: "Pizza Slice", price: 200, unit: "slice", image: "https://images.deliveryhero.io/image/foodpanda/recipes/pizza-slice-1.jpg", desc: "Cheesy savory flatbread slice baked fresh." },
+            { id: 6, name: "Fresh Hot Samosa", price: 80, unit: "pc", image: "https://images.deliveryhero.io/image/foodpanda/recipes/samosa-1.jpg", desc: "Crispy triangular pastry stuffed with spiced chicken." }
+        ];
+
+        const branchConfigs = {
+            "PWD Main Outlet": { wa: "923000000000", fp: "https://www.foodpanda.pk/restaurant/c6xf/london-bakers-sweets-pwd" },
+            "I-10 Markaz Branch": { wa: "923000000001", fp: "https://www.foodpanda.pk/restaurant/fvh6/london-bakers-sweets-i-10" },
+            "Ghauri Town Branch": { wa: "923000000002", fp: "https://www.foodpanda.pk/restaurant/c6xf/london-bakers-sweets-pwd" },
+            "I-8 Markaz Branch": { wa: "923000000003", fp: "https://www.foodpanda.pk/restaurant/c6xf/london-bakers-sweets-pwd" }
+        };
+
+        let cart = [];
+
+        function renderMenu() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = menuItems.map(item => `
+                <div class="liquid-glass rounded-2xl overflow-hidden group hover:border-brand-gold/60 transition-all duration-300">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="${item.image}" alt="${item.name}" 
+                             onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' viewBox=\'0 0 100 100\'><rect fill=\'%230F2C1D\' width=\'100\' height=\'100\'/><text fill=\'%23D4AF37\' x=\'50%\' y=\'50%\' text-anchor=\'middle\' font-size=\'10\'>London Bakers</text></svg>'"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <span class="absolute bottom-3 right-3 bg-brand-gold text-black font-bold text-xs px-2.5 py-1 rounded-full">
+                            Rs. ${item.price} / ${item.unit}
+                        </span>
+                    </div>
+                    <div class="p-5 space-y-3">
+                        <h3 class="font-heading text-lg font-bold text-white">${item.name}</h3>
+                        <p class="text-xs text-gray-400 line-clamp-2">${item.desc}</p>
+                        <button onclick="addToCart(${item.id})" class="w-full py-2.5 rounded-xl liquid-glass-gold text-brand-gold hover:bg-brand-gold hover:text-black font-bold text-xs tracking-wider uppercase transition-all flex items-center justify-center space-x-1">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function addToCart(id) {
+            const item = menuItems.find(i => i.id === id);
+            const existing = cart.find(i => i.id === id);
+            if(existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...item, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        function updateCartQty(id, change) {
+            const index = cart.findIndex(i => i.id === id);
+            if(index > -1) {
+                cart[index].qty += change;
+                if(cart[index].qty <= 0) cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            
+            document.getElementById('cart-badge-count').innerText = totalCount;
+            document.getElementById('cart-grand-total').innerText = `Rs. ${totalPrice.toLocaleString()}`;
+
+            const container = document.getElementById('cart-items-container');
+            const checkoutActive = document.getElementById('checkout-active-controls');
+            const checkoutEmpty = document.getElementById('checkout-empty-state');
+
+            // Conditional Logic: Hide buttons when empty
+            if(cart.length === 0) {
+                container.innerHTML = `<p class="text-center text-sm text-gray-400 py-8">Your cart is empty.</p>`;
+                checkoutActive.classList.add('hidden');
+                checkoutEmpty.classList.remove('hidden');
+            } else {
+                checkoutActive.classList.remove('hidden');
+                checkoutEmpty.classList.add('hidden');
+
+                document.getElementById('whatsapp-btn-text').innerText = `Order via WhatsApp — Total: Rs. ${totalPrice.toLocaleString()}`;
+                document.getElementById('foodpanda-btn-text').innerText = `Order via Foodpanda — Total: Rs. ${totalPrice.toLocaleString()}`;
+
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                        <div>
+                            <p class="font-bold text-sm text-white">${item.name}</p>
+                            <p class="text-xs text-brand-gold">Rs. ${item.price} x ${item.qty} = Rs. ${item.price * item.qty}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="updateCartQty(${item.id}, -1)" class="w-6 h-6 rounded bg-white/10 text-white flex items-center justify-center font-bold text-xs">-</button>
+                            <span class="text-xs font-bold">${item.qty}</span>
+                            <button onclick="updateCartQty(${item.id}, 1)" class="w-6 h-6 rounded bg-white/10 text-white flex items-center justify-center font-bold text-xs">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('translate-x-full');
+        }
+
+        function checkoutWhatsApp() {
+            if(cart.length === 0) return;
+            const branch = document.getElementById('branch-select').value;
+            const config = branchConfigs[branch];
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            let msg = `Hello London Bakers & Sweets (${branch})! I would like to place an order:\n----------------------------------\n`;
+            cart.forEach(item => {
+                msg += `- ${item.qty}x ${item.name} (Rs. ${(item.price * item.qty).toLocaleString()})\n`;
+            });
+            msg += `----------------------------------\nGrand Total: Rs. ${totalPrice.toLocaleString()}\nPlease confirm my order and share delivery timing.`;
+
+            window.open(`https://wa.me/${config.wa}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function checkoutFoodpanda() {
+            if(cart.length === 0) return;
+            const branch = document.getElementById('branch-select').value;
+            window.open(branchConfigs[branch].fp, '_blank');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMenu();
+            updateCartUI();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
